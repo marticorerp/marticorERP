@@ -1,0 +1,340 @@
+/* ========================================
+   ESTILOS GENERALES
+   ======================================== */
+
+/* Texto Principal */
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+h2 {
+    font-weight: 700;
+}
+
+/* ========================================
+   VENTANA DE LOGIN
+   ======================================== */
+
+.divlogin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Formulario Login Mejorado */
+.formlogin {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border: none;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 40px 30px;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: fadeInUp 0.6s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.formlogin h2 {
+    color: #333;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+}
+
+.formlogin label {
+    color: #333;
+    font-weight: 600;
+    text-align: left;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.formlogin input[type="text"],
+.formlogin input[type="password"] {
+    width: 100%;
+    padding: 14px 18px;
+    margin-top: 8px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: 'Montserrat', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.formlogin input[type="text"]:focus,
+.formlogin input[type="password"]:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+.logo {
+    width: 120px;
+    margin: 0 auto 20px auto;
+    padding: 0;
+}
+
+.entrar {
+    width: 100%;
+    margin: 20px auto 0 auto;
+    padding: 14px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.entrar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+}
+
+.entrar:active {
+    transform: translateY(0);
+}
+
+/* Mensaje de Error en Login */
+.error-login {
+    background: #fee;
+    border-left: 4px solid #dc3545;
+    color: #c82333;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin: 20px auto;
+    font-size: 0.95rem;
+    text-align: center;
+    max-width: 420px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.2);
+}
+
+/* ========================================
+   CONTENIDO PRINCIPAL (después del login)
+   ======================================== */
+
+.principal {
+    background-color: rgb(245, 255, 255);
+    min-height: calc(100vh - 60px);
+}
+
+/* ========================================
+   INPUTS
+   ======================================== */
+
+/* Inputs Vista grande */
+.w-input {
+    width: 50%;
+}
+
+/* Inputs Vista pequeña */
+@media screen and (max-width: 929px) {
+    .w-input {
+        width: 100%;
+    }
+}
+
+/* ========================================
+   BARRA DE NAVEGACIÓN
+   ======================================== */
+
+.navbar {
+    font-weight: bold;
+    background-color: #333;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    padding: 6px 0;
+    width: 100%;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    padding: 14px 20px;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+.navbar a:hover {
+    background-color: orange;
+    color: white;
+}
+
+/* ========================================
+   CONTENIDO Y TABLAS
+   ======================================== */
+
+/* div para contenido */
+.contenido {
+    width: 100%;
+    padding-top: 10px;
+}
+
+/* tablas */
+.tabla {
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.tabla th,
+.tabla td {
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+}
+
+.tabla th {
+    background: #000000;
+    color: white;
+    font-weight: 600;
+    text-align: left;
+}
+
+.tabla tr:nth-child(even) td {
+    background: white;
+}
+
+.tabla tr:nth-child(odd) td {
+    background: #f8f9fa;
+}
+
+.tabla tr:hover td {
+    background: #f0f8ff;
+}
+
+/* ========================================
+   ETIQUETAS
+   ======================================== */
+
+.etiqueta {
+    width: 100%;
+    max-width: 900px;
+    margin: 40px auto;
+    border: 3px dashed #000;
+    padding: 60px;
+    text-align: center;
+    background-color: #f9f9f9;
+    border-radius: 15px;
+}
+
+.etiqueta h1 {
+    font-size: 4em;
+    margin-bottom: 10px;
+}
+
+.etiqueta h2 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+.grid-cuadros {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.cuadro {
+    border: 2px solid #333;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background-color: #fff;
+}
+
+.cuadro .fecha {
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    font-size: 0.8em;
+    font-weight: normal;
+    color: #555;
+}
+
+.cuadro .cantidad {
+    font-size: 2.8em;
+    font-weight: bold;
+    color: #000;
+}
+
+/* Formateo para impresión de etiquetas.php */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    .etiqueta,
+    .etiqueta * {
+        visibility: visible;
+    }
+
+    .etiqueta {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        margin: 0;
+        border: none;
+        padding: 0;
+        background-color: white;
+    }
+}
+
+/* ========================================
+   FORMATO STOCK
+   ======================================== */
+
+.stock td {
+    width: 10%;
+}
+
+.stock a {
+    font-weight: 700;
+    color: red;
+    text-decoration: none;
+}
+
+.stock a:hover {
+    background-color: orange;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media screen and (max-width: 768px) {
+    .formlogin {
+        padding: 30px 20px;
+    }
+
+    .admin-cards-container {
+        grid-template-columns: 1fr;
+    }
+}

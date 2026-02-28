@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Daniel Martinez">
+    <title>MARTICOR ERP - Documentación Técnica</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #000000;
+            background-color: #ffffff;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px solid #004085;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            color: #004085;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            color: #004085;
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #0056b3;
+            margin-top: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: #ffffff;
+        }
+
+        th,
+        td {
+            border: 1px solid #000000;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+
+        .code-block {
+            background-color: #f4f4f4;
+            border-left: 5px solid #004085;
+            padding: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            display: block;
+            margin: 20px 0;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        ul {
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #666;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .permiso-admin {
+            color: #d9534f;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>MARTICOR ERP</h1>
+        <p><strong>Documentación Técnica - Sistema de Gestión de Almacenes</strong></p>
+        <p>Versión 1.0 | Autor: Daniel Martinez</p>
+    </header>
+
+    <section>
+        <h2>1. INTRODUCCIÓN</h2>
+        <p>Marticor ERP es un sistema de gestión de almacenes desarrollado en PHP que permite gestionar el inventario,
+            realizar movimientos entre almacenes, controlar entradas y salidas de productos, e imprimir etiquetas de
+            identificación.</p>
+
+        <h3>1.1 Objetivo del Sistema</h3>
+        <p>Proporcionar una herramienta eficiente para la gestión de inventarios en múltiples almacenes, permitiendo un
+            control exhaustivo de los artículos, sus movimientos y ubicaciones.</p>
+
+        <h3>1.2 Características Principales</h3>
+        <ul>
+            <li>Gestión de múltiples almacenes.</li>
+            <li>Control de artículos con código y descripción.</li>
+            <li>Movimientos entre almacenes.</li>
+            <li>Entradas y salidas de mercancía.</li>
+            <li>Generación de etiquetas para artículos.</li>
+            <li>Sistema de usuarios con diferentes permisos.</li>
+            <li>Panel de administración para gestión avanzada.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>2. ARQUITECTURA DEL SISTEMA</h2>
+        <h3>2.1 Stack Tecnológico</h3>
+        <ul>
+            <li><strong>Backend:</strong> PHP con sesiones nativas.</li>
+            <li><strong>Base de datos:</strong> MySQL/MariaDB.</li>
+            <li><strong>Frontend:</strong> HTML5, CSS3, Bootstrap 5.3.3.</li>
+            <li><strong>Tipografía:</strong> Google Fonts (Montserrat).</li>
+        </ul>
+
+        <h3>2.2 Estructura de Archivos</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Archivo</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>index.php</td>
+                    <td>Página de inicio de sesión.</td>
+                </tr>
+                <tr>
+                    <td>inicio.php</td>
+                    <td>Panel principal post-login.</td>
+                </tr>
+                <tr>
+                    <td>nav.php</td>
+                    <td>Barra de navegación compartida.</td>
+                </tr>
+                <tr>
+                    <td>almacenes.php</td>
+                    <td>Listado de almacenes y búsqueda de stock.</td>
+                </tr>
+                <tr>
+                    <td>articulos.php</td>
+                    <td>Catálogo de artículos y consulta de stock.</td>
+                </tr>
+                <tr>
+                    <td>etiquetas.php</td>
+                    <td>Generación e impresión de etiquetas.</td>
+                </tr>
+                <tr>
+                    <td>movimientos.php</td>
+                    <td>Transferencias entre almacenes.</td>
+                </tr>
+                <tr>
+                    <td>recepcion.php</td>
+                    <td>Entradas y salidas del almacén de recepción.</td>
+                </tr>
+                <tr>
+                    <td>admin-panel.php</td>
+                    <td>Panel de administración.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>3. BASE DE DATOS</h2>
+        <h3>3.1 Modelo de Datos</h3>
+        <p>El sistema utiliza una base de datos relacional con las siguientes tablas principales:</p>
+
+        <h3>3.2.1 Tabla: usuarios</h3>
+        <table>
+            <tr>
+                <th>Campo</th>
+                <th>Tipo</th>
+                <th>Descripción</th>
+            </tr>
+            <tr>
+                <td>id</td>
+                <td>INT (PK)</td>
+                <td>Identificador único.</td>
+            </tr>
+            <tr>
+                <td>login</td>
+                <td>VARCHAR</td>
+                <td>Nombre de usuario.</td>
+            </tr>
+            <tr>
+                <td>password</td>
+                <td>VARCHAR</td>
+                <td>Contraseña cifrada (password_hash).</td>
+            </tr>
+            <tr>
+                <td>grupo_usuario</td>
+                <td>VARCHAR</td>
+                <td>Rol: administrador, almacen, operario.</td>
+            </tr>
+        </table>
+
+        <h3>3.2.2 Tabla: articulos</h3>
+        <table>
+            <tr>
+                <th>Campo</th>
+                <th>Tipo</th>
+                <th>Descripción</th>
+            </tr>
+            <tr>
+                <td>id</td>
+                <td>INT (PK)</td>
+                <td>Identificador único.</td>
+            </tr>
+            <tr>
+                <td>codigo_articulo</td>
+                <td>VARCHAR</td>
+                <td>Código único del artículo.</td>
+            </tr>
+            <tr>
+                <td>descripcion</td>
+                <td>VARCHAR</td>
+                <td>Descripción del artículo.</td>
+            </tr>
+            <tr>
+                <td>valor</td>
+                <td>DECIMAL</td>
+                <td>Valor unitario del artículo (€).</td>
+            </tr>
+        </table>
+
+        <h3>3.2.4 Tabla: stock</h3>
+        <p>Registra las existencias de artículos en cada almacén. Incluye ubicación específica para el almacén
+            estantería (ID 99).</p>
+        <table>
+            <tr>
+                <th>Campo</th>
+                <th>Tipo</th>
+                <th>Descripción</th>
+            </tr>
+            <tr>
+                <td>id</td>
+                <td>INT (PK)</td>
+                <td>Identificador único.</td>
+            </tr>
+            <tr>
+                <td>id_articulo</td>
+                <td>INT (FK)</td>
+                <td>Referencia al artículo.</td>
+            </tr>
+            <tr>
+                <td>id_almacen</td>
+                <td>INT (FK)</td>
+                <td>Referencia al almacén.</td>
+            </tr>
+            <tr>
+                <td>cantidad</td>
+                <td>INT</td>
+                <td>Cantidad disponible.</td>
+            </tr>
+            <tr>
+                <td>pasillo</td>
+                <td>INT</td>
+                <td>Número de pasillo (sólo almacén 99).</td>
+            </tr>
+            <tr>
+                <td>ubicacion</td>
+                <td>INT</td>
+                <td>Número de ubicación (sólo almacén 99).</td>
+            </tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>4. SISTEMA DE SEGURIDAD</h2>
+        <h3>4.1 Autenticación</h3>
+        <div class="code-block">
+            if (password_verify($password, $row['password'])) {
+            $_SESSION['loggedin'] = true;
+            $_SESSION['login'] = $row['login'];
+            $_SESSION['grupo_usuario'] = $row['grupo_usuario'];
+            header('Location: inicio.php');
+            }
+        </div>
+
+        <h3>4.2 Roles de Usuario</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Rol</th>
+                    <th>Permisos</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Administrador</strong></td>
+                    <td>Acceso total al sistema: Gestión de usuarios, artículos, valores, movimientos y
+                        entradas/salidas.</td>
+                </tr>
+                <tr>
+                    <td><strong>Almacén</strong></td>
+                    <td>Gestión operativa: Movimientos entre almacenes, entradas y salidas, generación de etiquetas.
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Operario</strong></td>
+                    <td>Sólo consulta: Ver almacenes, stock y artículos. Generación de etiquetas.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>5. FUNCIONALIDADES DETALLADAS</h2>
+
+        <h3>5.1 Consultas de Inventario (Acceso Universal)</h3>
+        <p>Funcionalidades disponibles para todos los niveles de usuario (Operario, Almacén y Administrador):</p>
+        <ul>
+            <li><strong>Consulta de Almacenes (almacenes.php):</strong> Visualización de todos los almacenes
+                registrados, búsqueda de stock por código de artículo y cálculo automático del valor total del stock
+                almacenado.</li>
+            <li><strong>Catálogo de Artículos (articulos.php):</strong> Listado completo de productos con su descripción
+                técnica y valor unitario de fábrica.</li>
+            <li><strong>Stock en Estantería:</strong> Identificación específica de pasillo y ubicación para artículos
+                situados en el Almacén ID 99.</li>
+        </ul>
+
+        <h3>5.2 Operaciones de Stock (Almacén y Administradores)</h3>
+        <p>Funcionalidades restringidas a usuarios con perfil de gestión operativa:</p>
+
+        <h4>5.2.1 Movimientos entre Almacenes (movimientos.php)</h4>
+        <p>Permite transferir mercancía de un almacén a otro cumpliendo las siguientes reglas:</p>
+        <ul>
+            <li>Verificación obligatoria de existencias en el almacén de origen.</li>
+            <li>Imposibilidad de realizar transferencias entre el mismo almacén (origen y destino deben ser diferentes).
+            </li>
+            <li>Gestión de coordenadas (pasillo/ubicación) si interviene el almacén de estantería.</li>
+        </ul>
+
+        <h4>5.2.2 Gestión de Recepción (recepcion.php)</h4>
+        <p>Control exclusivo de entradas y salidas para el <strong>Almacén de Recepción (ID 1)</strong>:
+        </p>
+        <ul>
+            <li><strong>Entradas:</strong> Registro de nueva mercancía que incrementa el stock o crea nuevos registros
+                automáticamente.</li>
+            <li><strong>Salidas:</strong> Despacho de mercancía con validación previa de stock para evitar saldos
+                negativos.</li>
+        </ul>
+
+        <h3>5.5 Panel de Administración (Solo Administradores)</h3>
+        <p class="permiso-admin">Acceso restringido exclusivamente al rol 'administrador' a través de
+            admin-panel.php.</p>
+
+        <h4>5.5.1 Gestión de Usuarios</h4>
+        <ul>
+            <li><strong>Crear Usuario:</strong> Formulario para dar de alta nuevos perfiles (administrador, almacen u
+                operario) con cifrado automático de contraseña.</li>
+            <li><strong>Eliminar Usuario:</strong> Permite dar de baja a usuarios del sistema. Por seguridad, el sistema
+                impide la eliminación de otros administradores para garantizar el acceso al panel.</li>
+        </ul>
+
+        <h4>5.5.2 Mantenimiento de Artículos</h4>
+        <ul>
+            <li><strong>Crear Nuevo Artículo:</strong> Alta de productos en el catálogo maestro definiendo un código
+                único, descripción y valor unitario.</li>
+            <li><strong>Eliminar Artículo:</strong> Opción para dar de baja definitiva a productos que ya no forman
+                parte del inventario activo.</li>
+            <li><strong>Modificar Valor:</strong> Actualización de los precios unitarios de fábrica de los artículos
+                existentes.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>6. SEGURIDAD Y PERMISOS</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Funcionalidad</th>
+                    <th>Operario</th>
+                    <th>Almacén</th>
+                    <th>Administrador</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Consultar Stock/Artículos</td>
+                    <td>SÍ</td>
+                    <td>SÍ</td>
+                    <td>SÍ</td>
+                </tr>
+                <tr>
+                    <td>Generar Etiquetas</td>
+                    <td>SÍ</td>
+                    <td>SÍ</td>
+                    <td>SÍ</td>
+                </tr>
+                <tr>
+                    <td>Movimientos entre Almacenes</td>
+                    <td>NO</td>
+                    <td>SÍ</td>
+                    <td>SÍ</td>
+                </tr>
+                <tr>
+                    <td>Entradas/Salidas Recepción</td>
+                    <td>NO</td>
+                    <td>SÍ</td>
+                    <td>SÍ</td>
+                </tr>
+                <tr>
+                    <td>Gestión de Usuarios (Alta/Baja)</td>
+                    <td>NO</td>
+                    <td>NO</td>
+                    <td>SÍ</td>
+                </tr>
+                <tr>
+                    <td>Gestión de Catálogo (Alta/Baja)</td>
+                    <td>NO</td>
+                    <td>NO</td>
+                    <td>SÍ</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <div class="footer">
+        <p>Para soporte técnico contacte a: <strong>marticorerp@gmail.com</strong></p>
+        <p>&copy; 2026 Marticor ERP - Desarrollado por Daniel Martinez</p>
+    </div>
+
+</body>
+
+</html>
